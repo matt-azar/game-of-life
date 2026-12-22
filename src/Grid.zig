@@ -1,3 +1,4 @@
+//! Grid struct
 const std = @import("std");
 const Grid = @This();
 
@@ -26,20 +27,25 @@ fn index(self: *Grid, x: usize, y: usize) usize {
     return y * self.width + x;
 }
 
+/// Check if the cell at (x, y) is alive
 pub fn get(self: *Grid, x: usize, y: usize) bool {
     return self.cells[self.index(x, y)];
 }
 
+/// Set the cell at (x, y) to alive or dead
 pub fn set(self: *Grid, x: usize, y: usize, alive: bool) void {
     self.cells[self.index(x, y)] = alive;
 }
 
+/// Count the adjacent living cells
 pub fn countNeighbors(self: *Grid, x: usize, y: usize) usize {
     var count: usize = 0;
     for ([_]usize{ self.height - 1, 0, 1 }) |dy| {
         for ([_]usize{ self.width - 1, 0, 1 }) |dx| {
-            if (dx == 0 and dy == 0) continue;
-            if (self.get((x + dx) % self.width, (y + dy) % self.height)) count += 1;
+            if (dx == 0 and dy == 0)
+                continue;
+            if (self.get((x + dx) % self.width, (y + dy) % self.height))
+                count += 1;
         }
     }
     return count;
