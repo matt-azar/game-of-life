@@ -50,7 +50,7 @@ pub fn step(self: *Grid, next: *Grid) void {
     for (0..self.width) |x| {
         for (0..self.height) |y| {
             const n: usize = self.countNeighbors(x, y);
-            next.set(x, y, n == 3 or self.get(x,y) and n == 2);
+            next.set(x, y, n == 3 or self.get(x, y) and n == 2);
         }
     }
 }

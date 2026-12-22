@@ -6,7 +6,7 @@ const Grid = @import("game_of_life").Grid;
 const width = 40;
 const height = 20;
 const generations = 200;
-const frame_ms = 100;
+const frame_ms = 200;
 
 const clear_screen = "\x1b[2J";
 const cursor_home = "\x1b[H";
@@ -26,7 +26,13 @@ pub fn main(init: std.process.Init) !void {
     var next: Grid = try .init(gpa, width, height);
     defer next.deinit(gpa);
 
-    seedGlider(&current);
+    // seedGlider(&current);
+    current.set(10, 10, true);
+    current.set(10, 11, true);
+    current.set(11, 11, true);
+    current.set(11, 12, true);
+    current.set(9, 11, true);
+    current.set(9, 12, true);
 
     try stdout.writeAll(clear_screen ++ hide_cursor);
     defer {
