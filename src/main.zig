@@ -26,7 +26,10 @@ pub fn main(init: std.process.Init) !void {
     var next: Grid = try .init(gpa, width, height);
     defer next.deinit(gpa);
 
-    // seedGlider(&current);
+
+    //   ██
+    // ██████  
+    // ██  ██
     current.set(10, 10, true);
     current.set(10, 11, true);
     current.set(11, 11, true);
@@ -34,11 +37,11 @@ pub fn main(init: std.process.Init) !void {
     current.set(9, 11, true);
     current.set(9, 12, true);
 
-    try stdout.writeAll(clear_screen ++ hide_cursor);
-    defer {
-        stdout.writeAll(show_cursor) catch {};
-        stdout.flush() catch {};
-    }
+    // seedGlider(&current);
+    
+    try stdout.writeAll(cursor_home);
+    try draw(&current, stdout);
+    try stdout.flush();
 
     for (0..generations) |_| {
         try stdout.writeAll(cursor_home);
